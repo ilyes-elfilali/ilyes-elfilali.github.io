@@ -1,0 +1,199 @@
+/* Thème Réseaux & Télécoms / cybersécurité
+   Surcharge les couleurs du template Resume (Start Bootstrap).
+   Ce fichier est chargé APRÈS styles.css dans index.html. */
+
+:root {
+  --bs-primary: #0077b6;          /* bleu réseau (remplace l'orange #bd5d38) */
+  --bs-primary-rgb: 0, 119, 182;
+  --bs-link-color: #0077b6;
+  --bs-link-hover-color: #005f8f;
+}
+
+/* Barre de navigation à gauche : bleu nuit */
+#sideNav.bg-primary {
+  background-color: #0a192f !important;
+}
+
+/* Liens du menu : cyan "terminal" au survol et sur la page active */
+#sideNav .navbar-nav .nav-link {
+  color: rgba(255, 255, 255, 0.7);
+}
+#sideNav .navbar-nav .nav-link:hover,
+#sideNav .navbar-nav .nav-link.active {
+  color: #64ffda;
+}
+
+/* Contour de la photo */
+@media (min-width: 992px) {
+  #sideNav .navbar-brand .img-profile {
+    border-color: rgba(100, 255, 218, 0.35);
+  }
+}
+
+/* Boutons */
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #0077b6;
+  --bs-btn-border-color: #0077b6;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #005f8f;
+  --bs-btn-hover-border-color: #005f8f;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #005f8f;
+  --bs-btn-active-border-color: #005f8f;
+}
+
+/* Icônes GitHub / LinkedIn */
+.social-icons .social-icon {
+  background-color: #0a192f;
+}
+.social-icons .social-icon:hover {
+  background-color: #0077b6;
+}
+
+/* =========================================================
+   Thème sombre (activé par la languette, voir js/theme.js)
+   ========================================================= */
+[data-theme="dark"] {
+  --bs-primary-rgb: 100, 255, 218;   /* cyan terminal sur fond sombre */
+  --bs-link-color: #64ffda;
+  --bs-link-hover-color: #a8ffeb;
+}
+[data-theme="dark"] body {
+  background-color: #0d1117;
+  color: #c9d1d9;
+}
+[data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3,
+[data-theme="dark"] h4, [data-theme="dark"] h5, [data-theme="dark"] h6 {
+  color: #e6edf3;
+}
+[data-theme="dark"] hr {
+  color: #8b949e;
+}
+[data-theme="dark"] .social-icons .social-icon {
+  background-color: #1f2a3c;
+}
+
+/* =========================================================
+   Interrupteur clair / sombre, dans la barre du menu
+   - téléphone / tablette : en haut à droite, à côté du bouton menu
+   - PC (barre à gauche) : juste en dessous des liens du menu
+   ========================================================= */
+.theme-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;          /* poussé à droite, à côté du bouton menu */
+  margin-right: 0.75rem;
+  padding: 0.35rem 0.6rem;
+  background-color: transparent;
+  color: #fff;
+  border: 1px solid rgba(100, 255, 218, 0.35);
+  border-radius: 2rem;
+  cursor: pointer;
+}
+.theme-tab:hover {
+  border-color: #64ffda;
+}
+
+@media (min-width: 992px) {
+  /* Sur PC, la barre est verticale : on place l'interrupteur sous le menu */
+  #sideNav .navbar-collapse {
+    margin-bottom: 0;
+  }
+  #sideNav .theme-tab {
+    order: 1;
+    margin: 1.5rem auto auto;
+  }
+}
+.theme-tab:focus-visible {
+  outline: 2px solid #64ffda;
+  outline-offset: 2px;
+}
+
+/* L'interrupteur qui glisse */
+.theme-switch {
+  position: relative;
+  width: 2.75rem;
+  height: 1.5rem;
+  border-radius: 1rem;
+  background-color: rgba(255, 255, 255, 0.25);
+  transition: background-color 0.2s;
+}
+.theme-switch::after {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background-color: #fff;
+  transition: transform 0.2s;
+}
+[data-theme="dark"] .theme-switch {
+  background-color: #64ffda;
+}
+[data-theme="dark"] .theme-switch::after {
+  transform: translateX(1.25rem);
+  background-color: #0a192f;
+}
+
+/* Soleil en clair, lune en sombre */
+.theme-tab .icon-moon { display: none; }
+[data-theme="dark"] .theme-tab .icon-sun { display: none; }
+[data-theme="dark"] .theme-tab .icon-moon { display: inline; }
+
+/* =========================================================
+   Ligne façon terminal sous le nom (voir js/effects.js)
+   ========================================================= */
+.terminal-line {
+  font-family: var(--bs-font-monospace);
+  font-size: 0.95rem;
+  margin: 0.75rem 0 1rem;
+  min-height: 3em;              /* place réservée (2 lignes) : la page ne "saute" pas pendant l'écriture */
+  color: #0a192f;
+}
+.terminal-prompt {
+  color: rgb(var(--bs-primary-rgb));
+  font-weight: 700;
+  margin-right: 0.4rem;
+}
+.terminal-cursor {
+  color: rgb(var(--bs-primary-rgb));
+  animation: cursor-blink 1s steps(1) infinite;
+}
+@keyframes cursor-blink {
+  50% { opacity: 0; }
+}
+[data-theme="dark"] .terminal-line {
+  color: #e6edf3;
+}
+@media (min-width: 768px) {
+  .terminal-line { font-size: 1.35rem; min-height: 1.8em; }
+}
+
+/* =========================================================
+   Apparition des sections au défilement
+   ========================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Transition douce lors du changement de thème */
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Si le visiteur a désactivé les animations : tout reste fixe */
+@media (prefers-reduced-motion: reduce) {
+  .terminal-cursor { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  body { transition: none; }
+}
