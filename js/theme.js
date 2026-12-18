@@ -37,3 +37,27 @@
         });
     });
 })();
+
+// Languette : masque / affiche la barre de gauche, et retient le choix
+(function () {
+    function saved() {
+        try { return localStorage.getItem("nav-hidden") === "1"; } catch (e) { return false; }
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+        var tab = document.getElementById("nav-tab");
+        if (!tab) return;
+
+        function apply(hidden) {
+            document.body.classList.toggle("nav-hidden", hidden);
+            tab.setAttribute("aria-expanded", hidden ? "false" : "true");
+            tab.setAttribute("aria-label", hidden ? "Afficher le menu" : "Masquer le menu");
+        }
+        apply(saved());
+
+        tab.addEventListener("click", function () {
+            var hidden = !document.body.classList.contains("nav-hidden");
+            apply(hidden);
+            try { localStorage.setItem("nav-hidden", hidden ? "1" : "0"); } catch (e) {}
+        });
+    });
+})();

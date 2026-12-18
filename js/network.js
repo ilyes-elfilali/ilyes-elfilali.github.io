@@ -183,11 +183,17 @@
         document.hidden ? stop() : start();
     });
 
+    // Redimensionne quand la section change de taille (fenêtre, ou menu masqué par la languette)
     var resizeTimer;
-    window.addEventListener("resize", function () {
+    function scheduleResize() {
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(resize, 150);
-    });
+    }
+    if ("ResizeObserver" in window) {
+        new ResizeObserver(scheduleResize).observe(section);
+    } else {
+        window.addEventListener("resize", scheduleResize);
+    }
 
     resize();
     draw();
