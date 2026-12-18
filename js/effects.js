@@ -85,3 +85,14 @@
         }, 100);
     }, { passive: true });
 })();
+
+/* ---------- 3. Heure locale (France) qui défile en direct ---------- */
+(function () {
+    var clock = document.getElementById("local-time");
+    if (!clock) return;
+    function update() {
+        clock.textContent = new Date().toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris" });
+    }
+    update();
+    setInterval(update, 1000);
+})();

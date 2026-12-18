@@ -197,3 +197,158 @@ body {
   .reveal { opacity: 1; transform: none; transition: none; }
   body { transition: none; }
 }
+
+/* =========================================================
+   Fond animé "réseau" de l'accueil (voir js/network.js)
+   ========================================================= */
+#about {
+  position: relative;
+  overflow: hidden;
+}
+.network-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;      /* les clics passent au travers, vers les liens */
+  z-index: 0;
+}
+#about .resume-section-content {
+  position: relative;        /* le texte reste au-dessus du réseau */
+  z-index: 1;
+}
+
+/* =========================================================
+   Accueil en cartes "verre" (inspiré du design de freiik.com,
+   avec l'autorisation de son auteur), refait avec la grille Bootstrap
+   ========================================================= */
+#about .resume-section-content {
+  max-width: 1100px;
+  width: 100%;
+}
+.glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(10, 25, 47, 0.08);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(10, 25, 47, 0.08);
+}
+[data-theme="dark"] .glass-card {
+  background: rgba(22, 27, 34, 0.65);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* En-tête */
+.hero-card h1 {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 1;
+}
+.hero-card .terminal-line {
+  min-height: 1.6em;
+}
+
+/* Initiales à la place d'une photo */
+.avatar-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 1.25rem;
+  font-family: "Saira Extra Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 2.4rem;
+  letter-spacing: 0.05em;
+  color: #fff;
+  background: linear-gradient(135deg, #0077b6, #0a192f);
+  border: 2px solid rgba(100, 255, 218, 0.45);
+}
+.avatar-side {
+  width: 10rem;
+  height: 10rem;
+  border-radius: 50%;
+  font-size: 4rem;
+}
+
+/* Titres et sous-titres des cartes : petit, monospace */
+.card-label {
+  font-family: var(--bs-font-monospace);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: none;
+  margin-bottom: 0.25rem;
+}
+.card-sub {
+  color: #6c757d;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+.about-text {
+  font-size: 1.05rem;
+}
+.card-sep {
+  margin: 1.25rem 0 1rem;
+  opacity: 0.15;
+}
+
+/* Infos en bas de la carte (formation, heure locale) */
+.info-label {
+  font-family: var(--bs-font-monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6c757d;
+}
+.info-label i {
+  color: rgb(var(--bs-primary-rgb));
+  margin-right: 0.25rem;
+}
+.info-value {
+  font-weight: 800;
+}
+
+/* Petites étiquettes en majuscules */
+.tag {
+  font-family: var(--bs-font-monospace);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.4rem;
+  color: rgb(var(--bs-primary-rgb));
+  border: 1px solid rgba(var(--bs-primary-rgb), 0.35);
+  background: rgba(var(--bs-primary-rgb), 0.08);
+}
+
+/* Liens rapides de la carte « Explorer » */
+.quick-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.15);
+  text-decoration: none;
+  font-weight: 800;
+  transition: padding-left 0.2s;
+}
+.quick-link:last-child {
+  border-bottom: 0;
+}
+.quick-link:hover {
+  padding-left: 0.4rem;
+}
+
+/* Icônes de contact plus petites dans l'en-tête */
+.hero-card .social-icons .social-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.1rem;
+  margin-right: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .quick-link { transition: none; }
+}
