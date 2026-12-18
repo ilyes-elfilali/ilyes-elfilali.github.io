@@ -11,7 +11,7 @@
     var phrases = [
         "Étudiant en BUT Réseaux & Télécoms",
         "Réseaux · Télécoms · Cybersécurité",
-        "IUT de Béthune, 1re année"
+        "Ouvert à l'alternance en cybersécurité"
     ];
 
     var typed = document.getElementById("typed-text");
