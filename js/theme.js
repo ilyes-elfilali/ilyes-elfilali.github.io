@@ -50,7 +50,8 @@
         function apply(hidden) {
             document.body.classList.toggle("nav-hidden", hidden);
             tab.setAttribute("aria-expanded", hidden ? "false" : "true");
-            tab.setAttribute("aria-label", hidden ? "Afficher le menu" : "Masquer le menu");
+            var en = document.documentElement.lang === "en";
+            tab.setAttribute("aria-label", hidden ? (en ? "Show menu" : "Afficher le menu") : (en ? "Hide menu" : "Masquer le menu"));
         }
         apply(saved());
 
@@ -60,4 +61,10 @@
             try { localStorage.setItem("nav-hidden", hidden ? "1" : "0"); } catch (e) {}
         });
     });
+})();
+
+// Langue : retient la version choisie avec le sélecteur FR / EN,
+// pour que l'adresse principale du site ouvre la bonne langue la prochaine fois
+(function () {
+    try { localStorage.setItem("lang", document.documentElement.lang); } catch (e) {}
 })();

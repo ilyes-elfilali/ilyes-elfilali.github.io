@@ -480,3 +480,36 @@ body {
 @media (prefers-reduced-motion: reduce) {
   #sideNav, body, .nav-tab, .nav-tab i { transition: none !important; }
 }
+
+/* =========================================================
+   Sélecteur de langue FR / EN (dans l'en-tête)
+   ========================================================= */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 2rem;
+  border: 1px solid rgba(127, 127, 127, 0.25);
+  font-family: var(--bs-font-monospace);
+  font-size: 0.8rem;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.lang-switch i {
+  color: rgb(var(--bs-primary-rgb));
+}
+.lang-switch .lang-other {
+  opacity: 0.5;
+}
+.lang-switch:hover {
+  border-color: rgb(var(--bs-primary-rgb));
+  background-color: rgba(var(--bs-primary-rgb), 0.08);
+}
+.lang-switch:hover .lang-other {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lang-switch { transition: none; }
+}

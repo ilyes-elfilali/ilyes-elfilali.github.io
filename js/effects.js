@@ -7,14 +7,12 @@
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     /* ---------- 1. Texte terminal ---------- */
-    // Phrases affichées les unes après les autres (à personnaliser)
-    var phrases = [
-        "Étudiant en BUT Réseaux & Télécoms",
-        "Réseaux · Télécoms · Cybersécurité",
-        "Ouvert à l'alternance en cybersécurité"
-    ];
-
+    // Phrases affichées les unes après les autres : lues dans l'attribut
+    // data-phrases de la page (séparées par |), pour avoir FR et EN
     var typed = document.getElementById("typed-text");
+    var phrases = typed && typed.getAttribute("data-phrases")
+        ? typed.getAttribute("data-phrases").split("|")
+        : [typed ? typed.textContent : ""];
 
     if (typed && !reduceMotion) {
         var phraseIndex = 0;
@@ -91,7 +89,7 @@
     var clock = document.getElementById("local-time");
     if (!clock) return;
     function update() {
-        clock.textContent = new Date().toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris" });
+        clock.textContent = new Date().toLocaleTimeString(document.documentElement.lang === "en" ? "en-GB" : "fr-FR", { timeZone: "Europe/Paris" });
     }
     update();
     setInterval(update, 1000);

@@ -5,12 +5,26 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Ilyes El Filali</title>
         <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
-        <!-- Redirection vers la version française (chemin relatif) -->
-        <meta http-equiv="refresh" content="0; url=fr/" />
-        <link rel="canonical" href="fr/" />
-        <!-- Quand la version anglaise existera, on choisira ici la langue du navigateur -->
+        <link rel="alternate" hreflang="fr" href="fr/" />
+        <link rel="alternate" hreflang="en" href="en/" />
+        <!-- Choix de la langue : celle déjà choisie sur le site, sinon celle du navigateur -->
+        <script>
+            (function () {
+                var lang = null;
+                try { lang = localStorage.getItem("lang"); } catch (e) {}
+                if (lang !== "fr" && lang !== "en") {
+                    lang = (navigator.language || "fr").toLowerCase().indexOf("fr") === 0 ? "fr" : "en";
+                }
+                location.replace(lang + "/");
+            })();
+        </script>
+        <!-- Sans JavaScript : version française par défaut -->
+        <noscript><meta http-equiv="refresh" content="0; url=fr/" /></noscript>
     </head>
     <body>
-        <p>Redirection vers <a href="fr/">la version française du site</a>…</p>
+        <p>
+            <a href="fr/" hreflang="fr">Version française</a> ·
+            <a href="en/" hreflang="en" lang="en">English version</a>
+        </p>
     </body>
 </html>
